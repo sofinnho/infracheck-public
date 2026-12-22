@@ -1,62 +1,91 @@
 # InfraCheck
 
-**Privacy-first Linux infrastructure health assessment.**
+**Private infrastructure. Independent assessment.**
 
-InfraCheck is a locally run assessment tool designed to help Linux administrators review important infrastructure configuration and operational signals, understand potential risks, and produce reports they can retain and inspect themselves.
+InfraCheck is a privacy-first Linux infrastructure health assessment tool. It helps administrators examine selected system configuration and operational signals, understand potential risks, and generate reports they can retain and inspect locally.
 
-InfraCheck is being developed as a **proprietary, closed-source product**. This public repository contains project information and documentation only; it is not the source-code repository.
+InfraCheck is being developed as a **proprietary, closed-source product**. This public repository contains product information and documentation only; it does not contain the application source code.
 
-> **Project status:** Release candidate / pre-release. Public distribution and commercial licensing details are being finalized. Do not treat this repository as an announcement of a generally available production release.
+> **Project status: release candidate / pre-release.** Public distribution and commercial licensing details are still being finalized. No generally available public release is announced. Do not treat this repository as an announcement that InfraCheck is ready for unrestricted production deployment.
+
+## Start here
+
+- [Technical overview](docs/TECHNICAL-OVERVIEW.md) — product workflow, architecture at a high level, and non-goals.
+- [Assessment coverage](docs/ASSESSMENT-COVERAGE.md) — current coverage statuses, known gaps, and platform scope.
+- [Assessment check catalog](docs/CHECK-CATALOG.md) — what the current checks examine and how to interpret them.
+- [Security model](docs/SECURITY-MODEL.md) — trust boundaries, privileges, evidence handling, and security limitations.
+- [Privacy policy](PRIVACY.md) — local processing principles and customer data considerations.
+- [Security policy](SECURITY.md) — how security concerns should be handled.
+- [Support guide](SUPPORT.md) — project status, support scope, and feedback guidance.
+- [Roadmap](ROADMAP.md) — development priorities and planned work.
+- [Changelog](CHANGELOG.md) — public project and validation notes.
+- [Proprietary notice](LICENSE) — preliminary notice; not the final commercial agreement.
 
 ## Why InfraCheck?
 
-Infrastructure assessments often involve sensitive system information. InfraCheck is designed around a simple principle: the administrator should remain in control of the assessment and its results.
+Infrastructure assessments involve sensitive system information. InfraCheck is designed around a straightforward principle: **the administrator should remain in control of the assessment and its results.**
 
 The product direction is:
 
-- **Local-first:** assessments run on the system being assessed.
-- **Privacy-focused:** no mandatory cloud service, account, or telemetry.
+- **Local-first:** assessments run locally on the system being assessed.
+- **Privacy-focused:** no mandatory cloud service, account, or product telemetry.
 - **Read-only assessment:** InfraCheck gathers evidence and reports observations; it does not automatically apply remediation or change system configuration.
-- **Actionable reporting:** findings include context and guidance for administrator review.
-- **Transparent limitations:** coverage gaps and inconclusive checks are reported rather than presented as successful checks.
+- **Useful reporting:** findings include context and guidance for administrator review.
+- **Honest coverage:** inconclusive checks and coverage gaps are identified rather than presented as successful checks.
+- **Administrator-controlled remediation:** any system changes are decided and performed separately by the administrator.
 
-## Intended workflow
+These are product design commitments, not a claim that software is risk-free or that every possible security control is assessed.
 
-1. Install the InfraCheck package on a supported Linux system.
-2. Run an assessment locally with the appropriate administrative permissions.
+## What InfraCheck does
+
+At a high level, the workflow is:
+
+1. Install the package on a supported Linux system when an authorized release is available.
+2. Run an assessment locally with the permissions required by the selected checks.
 3. Review the generated JSON and offline HTML reports.
-4. Evaluate findings and remediation guidance.
-5. Decide and perform any system changes separately, under your own change-control process.
+4. Examine findings, supporting evidence, coverage status, and remediation guidance.
+5. Decide whether any change is appropriate and carry it out separately under the organization's change-control process.
 
-InfraCheck is an assessment aid. It does not replace a security audit, configuration-management process, vulnerability scanner, or administrator judgment.
+InfraCheck is an assessment aid. It does not replace a security audit, penetration test, vulnerability scanner, configuration-management process, or administrator judgment.
 
 ## Platform support
+
+The current release-candidate platform policy is:
 
 | Platform | Status |
 |---|---|
 | Debian 12 (Bookworm) | Supported target |
 | Debian 13 (Trixie) | Supported target |
-| Ubuntu 24.04 LTS | Compatibility-tested; not an officially supported platform |
-| Ubuntu 26.04 | Compatibility-tested; not an officially supported platform |
+| Ubuntu 24.04 LTS | Compatibility-tested; not officially supported |
+| Ubuntu 26.04 | Compatibility-tested; not officially supported |
 
-Compatibility testing does not imply a commitment to support every derivative distribution or release. Consult release-specific documentation before deployment.
+Compatibility testing does not imply a commitment to support every derivative distribution or release. Refer to the [assessment coverage](docs/ASSESSMENT-COVERAGE.md) and release-specific documentation before considering deployment.
+
+## Findings and assessment coverage
+
+A finding is an observation based on collected evidence. It may require human validation; it is not automatically proof of exploitability or a complete security judgment.
+
+Coverage information helps distinguish between checks that passed, checks that produced findings, checks that were inconclusive, evidence that was unavailable, and checks that were not run or are not applicable. A passed check does not establish that the whole host is secure.
+
+The [check catalog](docs/CHECK-CATALOG.md) and [assessment coverage document](docs/ASSESSMENT-COVERAGE.md) describe the current scope and known limitations. The report generated by a particular installed version is the record of what was actually assessed on that host.
 
 ## Security and privacy principles
 
 InfraCheck is designed to:
 
-- perform local assessments without a mandatory external service;
-- avoid mandatory telemetry or transmission of assessment data;
+- perform assessments locally without a mandatory external service;
+- avoid mandatory product telemetry or transmission of assessment data;
 - collect evidence for assessment and reporting;
 - avoid automatically changing the assessed system;
-- distinguish findings, passed checks, inconclusive checks, unavailable evidence, and checks that are not implemented or not run;
-- document known limitations and platform coverage.
+- document limitations and distinguish findings from coverage outcomes.
 
-These are product design commitments, not a claim that software is risk-free. Administrators should review the documentation, package provenance, permissions, and release notes before use.
+Local execution does not, by itself, prove that software is safe. Administrators should review the available documentation, package provenance, requested permissions, dependencies, and release notes before use. The [security model](docs/SECURITY-MODEL.md) explains the intended trust boundaries and known limitations.
+
+The operating system and other installed software may still perform their own network activity. Do not interpret InfraCheck's local-first design as a claim that the entire host is offline.
 
 ## Reports and customer data
 
-Assessment reports may contain sensitive infrastructure details, including host configuration and security posture. Store and share them accordingly.
+Assessment reports may contain sensitive infrastructure details, including host configuration and security posture. Store them securely and share them only with authorized recipients.
 
 The intended product policy is that customers retain ownership and control of their infrastructure data and generated reports. Do not publish reports or diagnostic output containing sensitive information in public issues.
 
@@ -71,17 +100,15 @@ InfraCheck is proprietary and closed source.
 
 Opening an issue does not grant permission to contribute code or modify the product.
 
-## Releases and verification
+## Releases and package verification
 
 When public packages are made available, this repository will provide release notes, supported-platform information, package checksums, and installation or upgrade guidance.
 
-Always verify a downloaded package against the checksum published for that exact release. Do not install packages from unofficial mirrors.
-
-No generally available public release is announced here yet.
+Verify any downloaded package against the checksum published for that exact release. Do not install packages from unofficial mirrors. No generally available public package release is announced here yet.
 
 ## Roadmap
 
-The near-term priorities are:
+Current priorities include:
 
 1. Stabilize the single-host assessment engine.
 2. Improve check coverage, evidence quality, and report clarity.
@@ -90,13 +117,13 @@ The near-term priorities are:
 5. Prepare controlled administrator pilot testing.
 6. Finalize commercial licensing and release distribution details.
 
-Roadmap items are intentions and may change as validation progresses.
+See the [public roadmap](ROADMAP.md). Roadmap items are intentions and may change as validation progresses.
 
 ## Feedback and security concerns
 
-Constructive product feedback is welcome through this repository's issue tracker, provided reports do not include confidential infrastructure data, credentials, personal information, or exploitable details.
+Constructive product feedback is welcome through this repository's issue tracker. Do not include confidential infrastructure data, credentials, personal information, or exploitable details in public issues.
 
-For suspected security vulnerabilities, do not publish exploit details or sensitive evidence in a public issue. A dedicated private reporting channel will be published before general availability. Until then, avoid posting vulnerability details publicly.
+For suspected security vulnerabilities, do not publish exploit details or sensitive evidence in a public issue. The project's [security policy](SECURITY.md) explains the current reporting guidance. A dedicated private reporting channel will be published before general availability; until then, avoid posting vulnerability details publicly.
 
 ## Project identity
 
